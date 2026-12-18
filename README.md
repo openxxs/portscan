@@ -1,9 +1,7 @@
 # portscan
 
-`portscan` is a small Linux utility that prints local ports that do not appear in
-the kernel's socket tables. It reads the socket information exposed by procfs and
-checks it against the ports in the configured ephemeral range plus a short list
-of special ports.
+`portscan` checks a fixed set of local ports defined in [`main.go`](main.go).
+It prints each port number that is missing from the Linux kernel’s socket tables.
 
 `portscan` checks local socket tables only. It does not probe remote hosts or
 reserve ports. Another process can claim a port between the check and your
