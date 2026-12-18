@@ -5,9 +5,9 @@ the kernel's socket tables. It reads the socket information exposed by procfs an
 checks it against the ports in the configured ephemeral range plus a short list
 of special ports.
 
-This is a local, best-effort availability check. It does not probe remote hosts,
-and a port reported as available can be claimed by another process immediately
-after the program exits.
+`portscan` checks local socket tables only. It does not probe remote hosts or
+reserve ports. Another process can claim a port between the check and your
+application’s attempt to bind to it.
 
 ## How it works
 
